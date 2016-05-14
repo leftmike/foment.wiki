@@ -1,15 +1,10 @@
 ## API
 
-[R7RS](R7RS)
-
-[RunningFoment]
-
-[InputAndOutput]
-
-[Sockets]
-
-[UsingLibraries]
-
+[R7RS](R7RS)<br>
+[RunningFoment](RunningFoment)<br>
+[InputAndOutput](InputAndOutput)<br>
+[Sockets](Sockets)<br>
+[UsingLibraries](UsingLibraries)
 [SRFISupport]
 
 [MemoryManagementAPI]
