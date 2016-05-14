@@ -14,9 +14,9 @@
 [SynchronizationAndThreadAPI](SynchronizationAndThreadAPI)<br>
 [ControlFeaturesAPI](ControlFeaturesAPI)<br>
 [FileSystemAPI](FileSystemAPI)<br>
-<!--- [HashContainerAPI](HashContainerAPI)<br> --->
 [MiscellaneousAPI](MiscellaneousAPI)<br>
 [R7RSExtensions](R7RSExtensions)<br>
+<!--- [HashContainerAPI](HashContainerAPI)<br> --->
 
 ## Internals
 

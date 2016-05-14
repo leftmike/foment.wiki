@@ -14,6 +14,6 @@ These procedures will recognize `define-library` forms and define the specified 
 means that you can define libraries in interactive sessions and load them using `load` and the
 command line option `-l`.
 
-library declaration: <tt>(aka _library_name_)</tt>
+library declaration: <tt>(aka _library-name_)</tt>
 
-Declare <tt>_library_</tt>name_ as an additional name for a library.
+Declare <tt>_library-name_</tt> as an additional name for a library.
