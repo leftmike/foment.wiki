@@ -1,4 +1,4 @@
-All procedures exported by Foment are in the `(foment base)` library.
+All procedures exported by foment are in the `(foment base)` library.
 
 Each program loads all imported libraries exactly once. If a library is loaded, it is
 guaranteed to be loaded exactly once.
@@ -10,7 +10,7 @@ Library names get mapped to filenames two different ways: deep names and flat na
 
 Deep names use directories to seperate the components of the library name. The library name
 <tt>(_name1_ _name2_ _..._ _namen_)</tt> gets mapped to the filename
-<tt>_name1_\_name2_\_..._\_namen_._ext_</tt>.
+<tt>_name1_/_name2_/_..._/_namen_._ext_</tt>.
 
 The use of deep names is strongly recommended for portable libraries.
 
@@ -28,10 +28,10 @@ the library path.  The command line switch `-I` adds a directory to the front of
 directories and `-A` adds a directory to the end.
 
 For example, if a library named `(tiny example library)` is imported and the library path is
-`("." "..\Tools" "d:\Scheme") then the filenames in the following order will be used to try to
+`("." "..\Tools" "d:\Scheme")` then the filenames in the following order will be used to try to
 load the library.
 
-# `.\tiny-example-library.sld`
+# <tt>.\tiny-example-library.sld</tt>
 # `.\tiny\example\library.sld`
 # `..\Tools\tiny-example-library.sld`
 # `..\Tools\tiny\example\library.sld`
