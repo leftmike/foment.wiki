@@ -4,35 +4,24 @@
 [RunningFoment](RunningFoment)<br>
 [InputAndOutput](InputAndOutput)<br>
 [Sockets](Sockets)<br>
-[UsingLibraries](UsingLibraries)
-[SRFISupport]
-
-[MemoryManagementAPI]
-
-[SynchronizationAndThreadAPI]
-
-[ControlFeaturesAPI]
-
-[FileSystemAPI]
-
-[HashContainerAPI]
-
-[MiscellaneousAPI]
-
-[R7RSExtensions]
+[UsingLibraries](UsingLibraries)<br>
+[SRFISupport](SRFISupport)<br>
+[MemoryManagementAPI](MemoryManagementAPI)<br>
+[SynchronizationAndThreadAPI](SynchronizationAndThreadAPI)<br>
+[ControlFeaturesAPI](ControlFeaturesAPI)<br>
+[FileSystemAPI](FileSystemAPI)<br>
+[HashContainerAPI](HashContainerAPI)<br>
+[MiscellaneousAPI](MiscellaneousAPI)<br>
+[R7RSExtensions](R7RSExtensions)<br>
 
 ## Internals
 
-[MemoryManagementInternals]
-
-[ControlFeaturesInternals]
-
-[MiscellaneousInternals]
-
-[BuildingFoment]
+[MemoryManagementInternals](MemoryManagementInternals)<br>
+[ControlFeaturesInternals](ControlFeaturesInternals)<br>
+[MiscellaneousInternals](MiscellaneousInternals)<br>
+[BuildingFoment](BuildingFoment)<br>
 
 ----
 
-[ReleaseNotes]
-
-[License]
+[ReleaseNotes](ReleaseNotes)<br>
+[License](License)<br>
