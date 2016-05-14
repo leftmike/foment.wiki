@@ -1,7 +1,10 @@
+[RunningFoment](RunningFoment)<br>
+[ReleaseNotes](ReleaseNotes)<br>
+[License](License)<br>
+
 ## API
 
 [R7RS](R7RS)<br>
-[RunningFoment](RunningFoment)<br>
 [InputAndOutput](InputAndOutput)<br>
 [Sockets](Sockets)<br>
 [UsingLibraries](UsingLibraries)<br>
@@ -20,8 +23,3 @@
 [ControlFeaturesInternals](ControlFeaturesInternals)<br>
 [MiscellaneousInternals](MiscellaneousInternals)<br>
 [BuildingFoment](BuildingFoment)<br>
-
-----
-
-[ReleaseNotes](ReleaseNotes)<br>
-[License](License)<br>
