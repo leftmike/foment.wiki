@@ -77,10 +77,10 @@ The implementation of continuations is inspired by these two papers:
 
 Matthew Flatt, Gang Yu, Robert Bruce Findler, and Matthias Felleisen.  _Adding Delimited and
 Composable Control to a Production Programming Environment_
-[http://www.cs.utah.edu/plt/publications/icfp07-fyff.pdf](http://www.cs.utah.edu/plt/publications/icfp07-fyff.pdf)
+http://www.cs.utah.edu/plt/publications/icfp07-fyff.pdf
 
 Marc Feeley. _A Better API for First-Class Continuations_
-[http://www.schemeworkshop.org/2001/feeley.pdf](http://www.schemeworkshop.org/2001/feeley.pdf)
+http://www.schemeworkshop.org/2001/feeley.pdf
 
 Note that delimited and composable continuations are not yet supported.
 
