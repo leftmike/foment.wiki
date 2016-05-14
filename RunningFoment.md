@@ -13,26 +13,27 @@ compile and run a program. In interactive mode, Foment will run an interactive s
 
 <tt>foment _option_ _..._ _program_ _arg_ _..._</tt>
 
-Compile and run the program in the file named _program_. There may be zero or more options and
-zero or more arguments.
+Compile and run the program in the file named <tt>_program_</tt>. There may be zero or
+more options and zero or more arguments.
 
-Everything from <tt>foment</tt> to _program_ will be concatenated into a single string; this string
-will be the <tt>(car (command-line))</tt>. Everything after _program_ will be the
-<tt>(cdr (command-line))</tt>, with each _arg_ being a seperate string.
+Everything from <tt>foment</tt> to <tt>_program_</tt> will be concatenated
+into a single string; this string
+will be the <tt>(car (command-line))</tt>. Everything after <tt>_program_</tt> will be the
+<tt>(cdr (command-line))</tt>, with each <tt>_arg_</tt> being a seperate string.
 
 ### Options
 
 <tt>-A _directory_</tt>
 
-Append _directory_ to the library search path.
+Append <tt>_directory_</tt> to the library search path.
 
 <tt>-I _directory_</tt>
 
-Prepend _directory_ to the library search path.
+Prepend <tt>_directory_</tt> to the library search path.
 
 <tt>-X _ext_</tt>
 
-Add _ext_ as a possible extension for the filename of a library.
+Add <tt>_ext_</tt> as a possible extension for the filename of a library.
 See [UsingLibraries](UsingLibraries).
 
 ### Interactive Mode
@@ -41,8 +42,8 @@ See [UsingLibraries](UsingLibraries).
 <tt>foment _option_ _..._ _flag_ ...</tt>
 
 Run an interactive session. Any options must be specified before any flags.
-If one or more _args_ are specified, then at least
-one flag must be specified; otherwise, Foment will think the first _arg_ is a program.
+If one or more <tt>_args_</tt> are specified, then at least
+one flag must be specified; otherwise, Foment will think the first <tt>_arg_</tt> is a program.
 
 ### Flags
 
@@ -52,15 +53,15 @@ Run an interactive session.
 
 <tt>-e _expr_</tt>
 
-Evalute _expr_.
+Evalute <tt>_expr_</tt>.
 
 <tt>-p _expr_</tt>
 
-Print the result of evaluating _expr_.
+Print the result of evaluating <tt>_expr_</tt>.
 
 <tt>-l _filename_</tt>
 
-Load _filename_.
+Load <tt>_filename_</tt>.
 
 ## Using Foment
 
