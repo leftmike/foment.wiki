@@ -31,12 +31,12 @@ For example, if a library named `(tiny example library)` is imported and the lib
 `("." "..\Tools" "d:\Scheme")` then the filenames in the following order will be used to try to
 load the library.
 
-# <tt>.\tiny-example-library.sld</tt>
-# `.\tiny\example\library.sld`
-# `..\Tools\tiny-example-library.sld`
-# `..\Tools\tiny\example\library.sld`
-# `d:\Scheme\tiny-example-library.sld`
-# `d:\Scheme\tiny\example\library.sld`
+1. `.\tiny-example-library.sld`
+2. `.\tiny\example\library.sld`
+3. `..\Tools\tiny-example-library.sld`
+4. `..\Tools\tiny\example\library.sld`
+5. `d:\Scheme\tiny-example-library.sld`
+6. `d:\Scheme\tiny\example\library.sld`
 
 Warning: the libraries `(tiny example library)` and `(tiny-example-library)` both map to the
 same flat name: `tiny-example-library.sld`.
