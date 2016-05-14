@@ -60,8 +60,8 @@ Unreleased
  * include, include-ci, and include-library-declarations are relative to including file
  * number->string returns lowercase rather than uppercase
  * SRFI 60: Integers as Bits is fully supported.
- * [FileSystemAPI]
+ * [FileSystemAPI](FileSystemAPI)
  * `port-has-port-position?`, `port-position`, `port-has-set-port-position!?', and `set-port-position!`
- * hash trees supported: [MiscellaneousInternals]
- * hash maps, eq hash maps, and eq hash sets supported: [HashContainerAPI]
+ * hash trees supported: [MiscellaneousInternals](MiscellaneousInternals)
+ * hash maps, eq hash maps, and eq hash sets supported: [HashContainerAPI](HashContainerAPI)
  * hashtables changed to hash-maps
