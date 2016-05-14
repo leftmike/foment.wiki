@@ -1,6 +1,6 @@
 ## API
 
-[R7RS]
+[R7RS](R7RS)
 
 [RunningFoment]
 
