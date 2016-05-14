@@ -1,5 +1,3 @@
-## Running Foment
-
 Foment works on Windows, Linux, and FreeBSD.
 
 If you are using Windows, you will need at least Windows Vista for it to work. To see more
