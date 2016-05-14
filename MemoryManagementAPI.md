@@ -1,0 +1,84 @@
+`(import (foment base))` to use these procedures.
+
+## Guardians
+
+procedure: `(make-guardian)`<br>
+procedure: <tt>(_guardian_)</tt><br>
+procedure: <tt>(_guardian_ _obj_)</tt>
+
+A new guardian will be returned. A guardian is a procedure which encapsulates a group of
+objects to be protected from being collected by the garbage collector and a group of objects
+saved from collection. Initially, both groups of objects are empty.
+
+To add an object to the group of objects being protected, call the guardian with the object as
+the only argument.
+
+    (define g (make-guardian))
+    (define obj (cons 'a 'b))
+    (g obj)
+
+When a protected object is inaccessible, other than from a guardian, and could be collected, it
+is moved to the saved group of any guardians protecting it, rather than being collected. To get
+the objects from the saved group, the guardian is called without any arguments. The objects
+from the saved group are returned one at a time until the saved group is empty in which case
+`#f` is returned.
+
+    (g) => #f
+    (set! obj 123)
+    (collect)
+    (g) => (a . b)
+    (g) => #f
+
+An object may be protected by more than on guardians and more than once by the same
+guardian. When an object becomes inaccessible it will be moved into saved groups the same
+number of times that it was protected. Finally, guardians may be protected by guardians.
+
+## Trackers
+
+procedure: `(make-tracker)`<br>
+procedure: <tt>(_tracker_)</tt><br>
+procedure: <tt>(_tracker_ _obj_)</tt><br>
+procedure: <tt>(_tracker_ _obj_ _ret_)</tt>
+
+A new tracker will be returned. A tracker is a procedure which encapsulates a group of objects
+to be tracked for when the garbage collector moves them during a copying collection and a group
+of objects which have been moved. Initially, both groups of objects are empty.
+
+To add an object to the group of objects being tracked, call the tracker with the object as the
+only argument. Or call the tracker with the object to be tracked and an object to be returned
+when the tracked object moves.
+
+    (define t (make-tracker))
+    (define obj (cons 'a 'b))
+    (define ret (cons (cons 'w 'x) (cons 'y 'z)))
+    (t obj)
+    (t (car ret) ret)
+
+When a tracked object has moved in memory, it is put into the moved group of any trackers
+tracking it. To get the objects from the moved group, the tracker is called without any
+arguments.  The objects from the moved group are returned one at a time until the moved group
+is empty in which case `#f` is returned.
+
+    (t) => #f
+    (collect)
+    (t) => (a . b)
+    (t) => ((w . x) y . z)
+    (t) => #f
+    (collect)
+    (t) => #f
+
+To continue tracking an object once it has been placed in the moved group, it will need to
+registered with the tracker again.
+
+Tracking the movement of objects is important for `eq-hash` which uses an object's address as
+it's hash. When the object is moved during a copying collection, it is the same object, but it
+has a different hash because it is now at a different address. Uses of `eq-hash` will need to
+used a tracker to follow address changes of objects.
+
+## Garbage Collection
+
+procedure: `(collect)`<br>
+procedure: <tt>(collect _full_)</tt>
+
+If <tt>_full_</tt> is not specified or `#f` then a partial collection is performed. Otherwise,
+a full collection is performed.
