@@ -1,66 +1,33 @@
-Foment works on Windows, Linux, and FreeBSD.
+Foment works on Windows, Mac OS X, Linux, and FreeBSD.
 
 If you are using Windows, you will need at least Windows Vista for it to work. To see more
 Unicode characters, change the font of the console window from a raster font to a TrueType
 font.
 
-Foment can be used in two modes: program mode and interactive mode. In program mode, Foment
-will compile and run a program. In interactive mode, Foment will run an interactive session
-(REPL).
+Foment can be used to run a scheme program or to interactively read and evaluate scheme
+expressions.
 
-### Program Mode
+### Running A Program
 
-<tt>foment _option_ _..._ _program_ _arg_ _..._</tt>
+<tt>foment _option_ _..._ [_--_] _program_ _arg_ _..._</tt>
 
 Compile and run the program in the file named <tt>_program_</tt>. There may be zero or more
 options and zero or more arguments.
 
-Everything from <tt>foment</tt> to <tt>_program_</tt> will be concatenated into a single
-string; this string will be the <tt>(car (command-line))</tt>. Everything after
-<tt>_program_</tt> will be the <tt>(cdr (command-line))</tt>, with each <tt>_arg_</tt> being a
-seperate string.
+The <tt>command-line</tt> procedure will return from <tt>_program_</tt> to the end of
+command line arguments as a list of strings. The <tt>full-command-line</tt> procedure will
+return all of the command line arguments as a list of string.
 
-### Options
+Use <tt>foment _--help_</tt> to list all available options.
 
-<tt>-A _directory_</tt>
+### Running An Interactive Session
 
-Append <tt>_directory_</tt> to the library search path.
+<tt>foment _option_ _..._ [_--_] _arg_ ...</tt><br>
 
-<tt>-I _directory_</tt>
-
-Prepend <tt>_directory_</tt> to the library search path.
-
-<tt>-X _ext_</tt>
-
-Add <tt>_ext_</tt> as a possible extension for the filename of a library.  See
-[UsingLibraries](UsingLibraries).
-
-### Interactive Mode
-
-<tt>foment _option_ _..._ _flag_ ... _arg_ ...</tt><br>
-<tt>foment _option_ _..._ _flag_ ...</tt>
-
-Run an interactive session. Any options must be specified before any flags.  If one or more
-<tt>_args_</tt> are specified, then at least one flag must be specified; otherwise, Foment will
-think the first <tt>_arg_</tt> is a program.
-
-### Flags
-
-<tt>-i</tt>
-
-Run an interactive session.
-
-<tt>-e _expr_</tt>
-
-Evalute <tt>_expr_</tt>.
-
-<tt>-p _expr_</tt>
-
-Print the result of evaluating <tt>_expr_</tt>.
-
-<tt>-l _filename_</tt>
-
-Load <tt>_filename_</tt>.
+If there is no <tt>_program_</tt> specified or at least one of the options <tt>_-i_</tt>
+(<tt>_--interactive_</tt>, <tt>_--repl_</tt>), <tt>_-p_</tt> (<tt>_--print_</tt>), or
+<tt>_-e_</tt> (<tt>_--eval_</tt>, <tt>_--evaluate_</tt>) are specified, then foment will
+run an interactive session.
 
 ## Using Foment
 

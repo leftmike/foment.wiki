@@ -12,7 +12,7 @@ procedure: <tt>(load` _filename_ _env_)</tt>
 
 These procedures will recognize `define-library` forms and define the specified library. This
 means that you can define libraries in interactive sessions and load them using `load` and the
-command line option `-l`.
+command line options `-l` or `--load`.
 
 library declaration: <tt>(aka _library-name_)</tt>
 

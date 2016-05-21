@@ -70,3 +70,19 @@ procedure: <tt>(random _k_)</tt>
 
 Return a random number between 0 and <tt>_k_ - 1</tt>.
 
+procedure: <tt>(full-command-line)</tt>
+
+Return the full command line as a list of strings. <tt>command-line</tt> returns after all
+options have been removed.
+
+## Configuration
+
+procedure: <tt>(config)</tt>
+
+Returns a list of configuration options.
+
+procedure: <tt>(set-config! _option_ _value_)</tt>
+
+Only some configuration options are settable at runtime; some are only settable as command line
+options. Set <tt>_option_</tt> to <tt>_value_</tt>; an exception will be raised if
+<tt>_option_</tt> is not settable at runtime.
