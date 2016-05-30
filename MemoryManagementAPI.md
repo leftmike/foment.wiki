@@ -1,3 +1,29 @@
+## Garbage Collection
+
+Three different collectors are supported.
+
+* No collection
+* Mark and sweep (default)
+* Generational
+
+Without collection, each thread has it's own memory region (babies) from which it allocates
+objects. Neither guardians nor trackers are supported.
+
+Using the mark and sweep collector, all objects are allocated from a single memory region
+(adults) shared by all threads. The mark and sweep collector does not move objects in memory;
+it supports guardians, but not trackers.
+
+The generational collector is a hybrid collector: it has two young generations collected by a
+copying collector and a mature generation using the mark and sweep collector. Each thread has
+it's own memory region (babies) from which it allocates objects. These get copied to the kids
+memory region during collection. Finally the mature generation is the adults memory
+region. Both guardians and trackers are support. Partial collections are not yet supported.
+
+Current the default collector is mark and sweep because the generational collector has a bug
+with collecting multiple threads.
+
+## API
+
 `(import (foment base))` to use these procedures.
 
 ## Guardians

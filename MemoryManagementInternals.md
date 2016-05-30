@@ -1,8 +1,3 @@
-The garbage collector uses three generations: zero, one, and mature. Zero and one are young
-generations. They are always collected together using a copying collector. The mature
-generation is collected using a mark and sweep collector. A partial collection collects the
-young generations only. A full collection collects all three generations.
-
 ## Guardians
 
 The implementation of guardians closely follows this paper:
