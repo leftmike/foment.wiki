@@ -65,3 +65,5 @@ Unreleased
  * hash trees supported: [MiscellaneousInternals](MiscellaneousInternals)
  * hash maps, eq hash maps, and eq hash sets supported: [HashContainerAPI](HashContainerAPI)
  * hashtables changed to hash-maps
+ * SRFI 1: List Library is fully supported.
+ 

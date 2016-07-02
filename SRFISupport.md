@@ -1,4 +1,7 @@
 
+[SRFI 1: List Libary](http://srfi.schemers.org/srfi-1/srfi-1.html) is fully
+supported. `(import (srfi 1))` to use it.
+
 [SRFI 60: Integers as Bits](http://srfi.schemers.org/srfi-60/srfi-60.html) is fully
 supported. `(import (srfi 60))` to use it.
 
