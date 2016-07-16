@@ -22,11 +22,24 @@ region. Both guardians and trackers are support. Partial collections are not yet
 Current the default collector is mark and sweep because the generational collector has a bug
 with collecting multiple threads.
 
-## API
+## Ephemerons
 
-`(import (foment base))` to use these procedures.
+[SRFI 124: Ephemerons](http://srfi.schemers.org/srfi-124/srfi-124.html) is fully supported
+with extensions. `(import (srfi 124))` or `(import (foment base))` to use these procedures.
+
+procedure: <tt>(_set-ephemeron-key!_ _ephemeron_ _obj_)</tt>
+
+Set the key of <tt>_ephemeron_</tt> to <tt>_obj_</tt> unless <tt>_ephemeron_</tt> is broken
+in which case do nothing.
+
+procedure: <tt>(_set-ephemeron-datum!_ _ephemeron_ _obj_)</tt>
+
+Set the datum of <tt>_ephemeron_</tt> to <tt>_obj_</tt> unless <tt>_ephemeron_</tt> is broken
+in which case do nothing.
 
 ## Guardians
+
+`(import (foment base))` to use these procedures.
 
 procedure: `(make-guardian)`<br>
 procedure: <tt>(_guardian_)</tt><br>
@@ -60,6 +73,8 @@ guardian. When an object becomes inaccessible it will be moved into saved groups
 number of times that it was protected. Finally, guardians may be protected by guardians.
 
 ## Trackers
+
+`(import (foment base))` to use these procedures.
 
 procedure: `(make-tracker)`<br>
 procedure: <tt>(_tracker_)</tt><br>

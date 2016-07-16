@@ -14,4 +14,6 @@ supported. `(import (srfi 106))` to use it.
 [SRFI 112: Environment Inquiry](http://srfi.schemers.org/srfi-112/srfi-112.html) is fully
 supported. `(import (srfi 112))` to use it.
 
+[SRFI 124: Ephemerons](http://srfi.schemers.org/srfi-124/srfi-124.html) is fully supported
+with extensions. `(import (srfi 124))` or `(import (foment base))` to use it.
 
