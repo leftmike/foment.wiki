@@ -66,4 +66,5 @@ Unreleased
  * hash maps, eq hash maps, and eq hash sets supported: [HashContainerAPI](HashContainerAPI)
  * hashtables changed to hash-maps
  * SRFI 1: List Library is fully supported.
- 
+ * SRFI 124: Ephemerons is fully supported with extensions.
+
