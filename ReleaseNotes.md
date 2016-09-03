@@ -67,4 +67,5 @@ Unreleased
  * hashtables changed to hash-maps
  * SRFI 1: List Library is fully supported.
  * SRFI 124: Ephemerons is fully supported with extensions.
-
+ * SRFI 128: Comparators is fully supported.
+ 
