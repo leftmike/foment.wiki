@@ -57,8 +57,8 @@ Unreleased
 
  * on unix, using foment for scripts works: `#!/usr/local/bin/foment` as the first line of a program
  * empty `cond-expand` works
- * include, include-ci, and include-library-declarations are relative to including file
- * number->string returns lowercase rather than uppercase
+ * `include`, `include-ci`, and `include-library-declarations` are relative to including file
+ * `number->string` returns lowercase rather than uppercase
  * SRFI 60: Integers as Bits is fully supported.
  * [FileSystemAPI](FileSystemAPI)
  * `port-has-port-position?`, `port-position`, `port-has-set-port-position!?', and `set-port-position!`
@@ -68,4 +68,4 @@ Unreleased
  * SRFI 1: List Library is fully supported.
  * SRFI 124: Ephemerons is fully supported with extensions.
  * SRFI 128: Comparators is fully supported.
- 
+

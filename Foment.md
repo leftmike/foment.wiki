@@ -22,7 +22,6 @@
 
 [MemoryManagementInternals](MemoryManagementInternals)<br>
 [ControlFeaturesInternals](ControlFeaturesInternals)<br>
-[MiscellaneousInternals](MiscellaneousInternals)<br>
 
 ## Details
 
