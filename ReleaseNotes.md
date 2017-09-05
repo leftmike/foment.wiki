@@ -62,9 +62,6 @@ Unreleased
  * SRFI 60: Integers as Bits is fully supported.
  * [FileSystemAPI](FileSystemAPI)
  * `port-has-port-position?`, `port-position`, `port-has-set-port-position!?', and `set-port-position!`
- * hash trees supported: [MiscellaneousInternals](MiscellaneousInternals)
- * hash maps, eq hash maps, and eq hash sets supported: [HashContainerAPI](HashContainerAPI)
- * hashtables changed to hash-maps
  * SRFI 1: List Library is fully supported.
  * SRFI 124: Ephemerons is fully supported with extensions.
  * SRFI 128: Comparators is fully supported.
