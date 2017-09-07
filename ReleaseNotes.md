@@ -63,6 +63,6 @@ Unreleased
  * [FileSystemAPI](FileSystemAPI)
  * `port-has-port-position?`, `port-position`, `port-has-set-port-position!?', and `set-port-position!`
  * SRFI 1: List Library is fully supported.
- * SRFI 124: Ephemerons is fully supported with extensions.
+ * SRFI 124: Ephemerons is fully supported with [extensions](MemoryManagementAPI#ephemerons).
  * SRFI 128: Comparators is fully supported.
 
