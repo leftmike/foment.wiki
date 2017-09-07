@@ -65,4 +65,4 @@ Unreleased
  * SRFI 1: List Library is fully supported.
  * SRFI 124: Ephemerons is fully supported with [extensions](MemoryManagementAPI#ephemerons).
  * SRFI 128: Comparators is fully supported.
-
+ * on 64 bit systems, fixnums are now 60 bits (they were 28 bits)
