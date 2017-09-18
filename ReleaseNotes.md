@@ -66,3 +66,4 @@ Unreleased
  * SRFI 124: Ephemerons is fully supported with [extensions](MemoryManagementAPI#ephemerons).
  * SRFI 128: Comparators is fully supported.
  * on 64 bit systems, fixnums are now 60 bits (they were 28 bits)
+ * `object-counts` and `stack-used` to track memory usage

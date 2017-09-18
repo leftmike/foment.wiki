@@ -123,3 +123,26 @@ procedure: <tt>(collect _full_)</tt>
 
 If <tt>_full_</tt> is not specified or `#f` then a partial collection is performed. Otherwise,
 a full collection is performed.
+
+## Memory Usage
+
+procedure: `(object-counts)`
+
+Return a count of objects allocated since the last call to `object-counts-reset!` or process
+startup if `object-counts-reset!` has never been called. The result is a list of pairs, where
+the `car` is the name of an object type or an integer and the `cdr` is how many times that type
+or size has been allocated. Note that the counts are for all threads in the process.
+
+procedure: `(object-counts-reset!)`
+
+Reset the counts returned by `object-counts` to zero.
+
+procedure: `(stack-used)`
+
+Return the maximum number of slots used by the calling thread for stack space, where a slot is
+4 bytes on 32 bit systems and 8 bytes on 64 bit systems. Use `stack-used-reset!` to reset the
+maximum to zero.
+
+procedure: `(stack-used-reset!)`
+
+Reset the maximum stack used to zero for the calling thread.

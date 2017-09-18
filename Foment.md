@@ -16,7 +16,6 @@
 [FileSystemAPI](FileSystemAPI)<br>
 [MiscellaneousAPI](MiscellaneousAPI)<br>
 [R7RSExtensions](R7RSExtensions)<br>
-<!--- [HashContainerAPI](HashContainerAPI)<br> --->
 
 ## Internals
 
