@@ -130,7 +130,7 @@ procedure: `(object-counts)`
 
 Return a count of objects allocated since the last call to `object-counts-reset!` or process
 startup if `object-counts-reset!` has never been called. The result is a list of pairs, where
-the `car` is the name of an object type or an integer and the `cdr` is how many times that type
+the `car` is the name of an object type or a size and the `cdr` is how many times that type
 or size has been allocated. Note that the counts are for all threads in the process.
 
 procedure: `(object-counts-reset!)`

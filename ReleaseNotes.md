@@ -61,9 +61,10 @@ Unreleased
  * `number->string` returns lowercase rather than uppercase
  * SRFI 60: Integers as Bits is fully supported.
  * [FileSystemAPI](FileSystemAPI)
- * `port-has-port-position?`, `port-position`, `port-has-set-port-position!?', and `set-port-position!`
+ * `port-has-port-position?`, `port-position`, `port-has-set-port-position!?`, and `set-port-position!`
  * SRFI 1: List Library is fully supported.
  * SRFI 124: Ephemerons is fully supported with [extensions](MemoryManagementAPI#ephemerons).
  * SRFI 128: Comparators is fully supported.
  * on 64 bit systems, fixnums are now 60 bits (they were 28 bits)
  * `object-counts` and `stack-used` to track memory usage
+ * `time`, `time-apply`, and `process-times` to track processor usage

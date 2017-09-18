@@ -15,6 +15,7 @@
 [ControlFeaturesAPI](ControlFeaturesAPI)<br>
 [FileSystemAPI](FileSystemAPI)<br>
 [MiscellaneousAPI](MiscellaneousAPI)<br>
+[TimeAPI](TimeAPI)<br>
 [R7RSExtensions](R7RSExtensions)<br>
 
 ## Internals
