@@ -19,7 +19,7 @@ result(s) from applying _proc_ to _lst_, the number of milliseconds of CPU time 
 of milliseconds of real time, and the number of milliseconds of CPU time spent in garbage
 collect.
 
-procedure: <tt>(time _expr_ _..._)</tt>
+procedure: <tt>(time _expr_ _expr_ _..._)</tt>
 
 Report timing information from `time-apply` to the current output port and return the result(s)
 of the last _expr_.
