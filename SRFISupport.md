@@ -18,5 +18,8 @@ supported. `(import (srfi 112))` to use it.
 with extensions. `(import (scheme ephemeron))` or `(import (srfi 124))` or
 `(import (foment base))` to use it.
 
+[SRFI 125: Hash Tables](https://srfi.schemers.org/srfi-125/srfi-125.html) is fully supported.
+`(import (scheme hash-table))` or `(import (srfi 125))` to use it.
+
 [SRFI 128: Comparators](http://srfi.schemers.org/srfi-128/srfi-128.html) is fully supported.
 `(import (scheme comparator))` or `(import (srfi 128))` to use it.

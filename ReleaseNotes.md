@@ -68,3 +68,4 @@ Unreleased
  * on 64 bit systems, fixnums are now 60 bits (they were 28 bits)
  * `object-counts` and `stack-used` to track memory usage
  * `time`, `time-apply`, and `process-times` to track processor usage
+ * SRFI 125: Hash Tables is fully supported.
