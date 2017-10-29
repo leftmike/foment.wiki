@@ -7,7 +7,7 @@ font.
 Foment can be used to run a scheme program or to interactively read and evaluate scheme
 expressions.
 
-### Running A Program
+### Running a Program
 
 <tt>foment _option_ _..._ [_--_] _program_ _arg_ _..._</tt>
 
@@ -20,14 +20,21 @@ return all of the command line arguments as a list of string.
 
 Use <tt>foment _--help_</tt> to list all available options.
 
-### Running An Interactive Session
+### Running an Interactive Session
 
-<tt>foment _option_ _..._ [_--_] _arg_ ...</tt><br>
+<tt>foment _option_ _..._ [_--_] _arg_ ...</tt>
 
 If there is no <tt>_program_</tt> specified or at least one of the options <tt>_-i_</tt>
 (<tt>_--interactive_</tt>, <tt>_--repl_</tt>), <tt>_-p_</tt> (<tt>_--print_</tt>), or
 <tt>_-e_</tt> (<tt>_--eval_</tt>, <tt>_--evaluate_</tt>) are specified, then foment will
 run an interactive session.
+
+### Running in Batch Mode
+
+<tt>foment _option_ _..._ [_--_] _arg_ ...</tt>
+
+If one of the options <tt>_-b_</tt> or <tt>_--batch_</tt> is specified, then foment will run
+in batch mode: standard input will be read and treated as a program.
 
 ## Using Foment
 
