@@ -18,7 +18,7 @@ variables correctly.
     cd foment\windows
     nmake
     nmake test
-    nmake stress
+    nmake stress-test
 
 `debug\foment.exe` contains extra checks and debugging information so that you can use the
 debugger built into Visual Studio to debug the C level code only.
@@ -33,7 +33,7 @@ I have built it on Debian Linux, FreeBSD, and Mac OS X.
     cd foment/unix
     make
     make test
-    make stress
+    make stress-test
 
 `debug/foment` contains extra checks and debugging information so that you can use gdb
 to debug the C level code only.
