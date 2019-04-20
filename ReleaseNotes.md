@@ -69,3 +69,4 @@ Unreleased
  * `object-counts` and `stack-used` to track memory usage
  * `time`, `time-apply`, and `process-times` to track processor usage
  * SRFI 125: Hash Tables is fully supported.
+ * SRFI 133: Vector Library (R7RS-compatible) is fully supported.

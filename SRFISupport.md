@@ -23,3 +23,6 @@ with extensions. `(import (scheme ephemeron))` or `(import (srfi 124))` or
 
 [SRFI 128: Comparators](http://srfi.schemers.org/srfi-128/srfi-128.html) is fully supported.
 `(import (scheme comparator))` or `(import (srfi 128))` to use it.
+
+[SRFI 133: Vector Library (R7RS-compatible)](https://srfi.schemers.org/srfi-133/srfi-133.html) is
+fully supported. `(import (scheme vector))` or `(import (srfi 133))` to use it.
