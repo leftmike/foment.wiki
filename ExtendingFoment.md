@@ -20,22 +20,54 @@ direct object type is possible, but it will take some work.
 All objects start with a header (see `FObjHdr` in
 [foment.hpp](https://github.com/leftmike/foment/blob/master/src/foment.hpp)), located
 immediately _before_ the object pointer; see `AsObjHdr`. This header contains the tag,
-some flags, and the size of the object. Each slot contains
+some flags, and the size of the object. Each object contains zero or more references to
+other objects (slots) followed by zero or bytes of non-pointer data. Each slot contains
 an object (`FObject`). All slots must be at the beginning of an object so that the garbage
 collector can find them.
 
-Every object needs a tag (see the `FIndirectTag` enum in
+Every object needs a tag in the `FIndirectTag` enum (which is in
 [foment.hpp](https://github.com/leftmike/foment/blob/master/src/foment.hpp)) and an entry
-in `IndirectTypes[]` (which is in
+in the `IndirectTypes[]` array (which is in
 [foment.cpp](https://github.com/leftmike/foment/blob/master/src/foment.cpp)). Each entry
-has the name of the type and a procedure to write objects of that type. The order of
+has the name of the type and a function to write objects of that type. The order of
 tags and entries must match. Add new tags before `FreeTag`.
+
+Allocate new objects using `MakeObject` which takes a tag, total size of the object in bytes,
+the number of slots, and who is doing the allocation. Care must be taken when allocating a
+potentially large object with slots: the generational collector will allocate large objects as
+adults (mature objects). A write barrier is necessary to track pointers from objects in older
+generations to objects in newer generations. See `MakeVector` in
+[vectors.cpp](https://github.com/leftmike/foment/blob/master/src/vectors.cpp) for example
+code of how to handle it.
 
 ### Primitives
 
-### Foment Libraries
+Primitives are the functions written in C++ which are callable from Scheme. The macro `Define`
+(look for it in [foment.hpp](https://github.com/leftmike/foment/blob/master/src/foment.hpp)) is
+used to define a new primitive. It takes the Scheme name for the primitive, followed by the C++
+name for the primitive, finally followed by the code for the primitive. The code takes an
+argument count and an array of arguments as parameters; each argument is an object (`FObject`).
+The code must return an object.
 
-The foment libraries are the libraries that are built into foment.
+In [foment.hpp](https://github.com/leftmike/foment/blob/master/src/foment.hpp) there are a bunch
+of inline functions for doing argument count checking and argument type checking. See, for
+example, `OneArgCheck` and `CharacterArgCheck`.
+
+Besides defining a primitive using `Define`, the primitive must also be added to the
+`BedrockLibrary` using `DefinePrimitive`. There are a number of `Setup` functions that do this
+for each of the types; see, for example, `SetupVectors` in
+[vectors.cpp](https://github.com/leftmike/foment/blob/master/src/vectors.cpp).
+
+Doing all of this will make the primitive available to Scheme code which imports the
+`(foment bedrock)` library. To make the primitive directly available to users and / or available
+to library code which builds on it, export the primitive from the `(foment base)` library (see
+[base.scm](https://github.com/leftmike/foment/blob/master/src/base.scm)).
+
+### Standard Libraries
+
+The standard libraries are the libraries that are built into the foment executable.
+
+Need to describe how to add a standard library.
 
 ### Example
 
@@ -70,3 +102,60 @@ void WriteCharSet(FWriteContext * wctx, FObject obj)
     wctx->WriteCh('>');
 }
 ```
+
+At this point, foment will build and run, though nothing can be done with char-sets yet.
+
+At the top of [charset.cpp](https://github.com/leftmike/foment/blob/master/src/charset.cpp), define
+the C++ type for a char-set, a way to convert an object (remember that they are void pointers) into
+a pointer to the C++ type, and a type test for char-sets.
+The representation of a char-set trades off memory usage for simplicity and perhaps execution
+speed in some cases.
+
+```
+typedef struct
+{
+    FCh Start; // First possible character in the set.
+    FCh End; // One more than last possible character in the set.
+    FByte Bits[1]; // Beginning with Start, one bit for each possible character in the set.
+} FCharSet;
+
+#define AsCharSet(obj) ((FCharSet *) (obj))
+#define CharSetP(obj) (IndirectTag(obj) == CharSetTag)
+```
+
+Finally, add a function to make char-sets. After adjusting `end` to be a multiple of 8 from
+`strt`, allocate the object, and then initialize and return it. Note the 0 argument to
+`MakeObject`: that means this object has zero slots. Look at `FHashNode` and `MakeHashNode` in
+[hashtbl.cpp](https://github.com/leftmike/foment/blob/master/src/hashtbl.cpp) as an example of
+an object type which contains both slots and bytes. There are 3 `FObject` fields in `FHashNode`
+and 3 is passed as the slot count to `MakeObject`.
+
+```
+static FObject MakeCharSet(FCh strt, FCh end, const char * who)
+{
+    FAssert(strt <= end);
+
+    strt -= (strt % 8);
+    if (end % 8 > 0)
+        end += (8 - (end % 8));
+
+    FCharSet * cset = (FCharSet *) MakeObject(CharSetTag, sizeof(FCharSet) + ((end - strt) / 8) - 1,
+            0, who);
+    cset->Start = strt;
+    cset->End = end;
+    memset(cset->Bits, 0, (end - strt) / 8);
+    return(cset);
+}
+```
+
+Now define some primitives which will allow Scheme code to manipulate char-sets. But first add an
+argument type checking function for char-sets.
+
+```
+inline void CharSetArgCheck(const char * who, FObject obj)
+{
+    if (CharSetP(obj) == 0)
+        RaiseExceptionC(Assertion, who, "expected a character set", List(obj));
+}
+```
+
