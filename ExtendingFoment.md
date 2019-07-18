@@ -67,7 +67,11 @@ to library code which builds on it, export the primitive from the `(foment base)
 
 The standard libraries are the libraries that are built into the foment executable.
 
-Need to describe how to add a standard library.
+Add a new standard library as a Scheme source file; see, for example,
+[srfi-14.scm](https://github.com/leftmike/foment/blob/master/src/srfi-14.scm). In both the Windows
+[makefile](https://github.com/leftmike/foment/blob/master/windows/makefile) and the Unix
+[makefile](https://github.com/leftmike/foment/blob/master/unix/makefile), add the new Scheme
+source file to the `debug/base.cpp` rule.
 
 ### Example
 
@@ -108,42 +112,36 @@ At this point, foment will build and run, though nothing can be done with char-s
 At the top of [charset.cpp](https://github.com/leftmike/foment/blob/master/src/charset.cpp), define
 the C++ type for a char-set, a way to convert an object (remember that they are void pointers) into
 a pointer to the C++ type, and a type test for char-sets.
-The representation of a char-set trades off memory usage for simplicity and perhaps execution
-speed in some cases.
 
 ```
 typedef struct
 {
-    FCh Start; // First possible character in the set.
-    FCh End; // One more than last possible character in the set.
-    FByte Bits[1]; // Beginning with Start, one bit for each possible character in the set.
+    FCh Start;
+    FCh End; // Inclusive
+} FCharRange;
+
+typedef struct
+{
+    FCharRange Ranges[1];
 } FCharSet;
 
 #define AsCharSet(obj) ((FCharSet *) (obj))
 #define CharSetP(obj) (IndirectTag(obj) == CharSetTag)
 ```
 
-Finally, add a function to make char-sets. After adjusting `end` to be a multiple of 8 from
-`strt`, allocate the object, and then initialize and return it. Note the 0 argument to
-`MakeObject`: that means this object has zero slots. Look at `FHashNode` and `MakeHashNode` in
-[hashtbl.cpp](https://github.com/leftmike/foment/blob/master/src/hashtbl.cpp) as an example of
-an object type which contains both slots and bytes. There are 3 `FObject` fields in `FHashNode`
-and 3 is passed as the slot count to `MakeObject`.
+Finally, add a function to make char-sets. Allocate the object, and then
+initialize and return it. Note the 0 argument to `MakeObject`: that means this
+object has zero slots. Look at `FHashNode` and `MakeHashNode` in
+[hashtbl.cpp](https://github.com/leftmike/foment/blob/master/src/hashtbl.cpp)
+as an example of an object type which contains both slots and bytes. There are
+3 `FObject` fields in `FHashNode` and 3 is passed as the slot count to
+`MakeObject`.
 
 ```
-static FObject MakeCharSet(FCh strt, FCh end, const char * who)
+static FObject MakeCharSet(ulong_t nr, FCharRange * r, const char * who)
 {
-    FAssert(strt <= end);
-
-    strt -= (strt % 8);
-    if (end % 8 > 0)
-        end += (8 - (end % 8));
-
-    FCharSet * cset = (FCharSet *) MakeObject(CharSetTag, sizeof(FCharSet) + ((end - strt) / 8) - 1,
-            0, who);
-    cset->Start = strt;
-    cset->End = end;
-    memset(cset->Bits, 0, (end - strt) / 8);
+    FCharSet * cset = (FCharSet *) MakeObject(CharSetTag, sizeof(FCharRange) * nr, 0, who);
+    memcpy(cset->Ranges, r, sizeof(FCharRange) * nr);
     return(cset);
 }
 ```
@@ -159,3 +157,27 @@ inline void CharSetArgCheck(const char * who, FObject obj)
 }
 ```
 
+Finally, here is the primitive, `char-set=`, which checks if zero or more char-sets are equal.
+
+```
+Define("char-set=", CharSetEqualPrimitive)(long_t argc, FObject argv[])
+{
+    if (argc == 0)
+        return(TrueObject);
+
+    CharSetArgCheck("char-set=", argv[0]);
+
+    ulong_t nr = NumRanges(argv[0]);
+    for (long_t adx = 1; adx < argc; adx++)
+    {
+        CharSetArgCheck("char-set=", argv[adx]);
+
+        if (nr != NumRanges(argv[adx])
+            || memcmp(AsCharSet(argv[0])->Ranges, AsCharSet(argv[adx])->Ranges,
+                    nr * sizeof(FCharRange)) != 0)
+            return(FalseObject);
+    }
+
+    return(TrueObject);
+}
+```

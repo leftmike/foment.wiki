@@ -70,3 +70,4 @@ Unreleased
  * `time`, `time-apply`, and `process-times` to track processor usage
  * SRFI 125: Hash Tables is fully supported.
  * SRFI 133: Vector Library (R7RS-compatible) is fully supported.
+ * SRFI 14: Character-set Library is fully supported.
