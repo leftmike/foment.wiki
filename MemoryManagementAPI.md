@@ -27,12 +27,12 @@ with collecting multiple threads.
 [SRFI 124: Ephemerons](http://srfi.schemers.org/srfi-124/srfi-124.html) is fully supported
 with extensions. `(import (srfi 124))` or `(import (foment base))` to use these procedures.
 
-procedure: <tt>(_set-ephemeron-key!_ _ephemeron_ _obj_)</tt>
+procedure: <tt>(set-ephemeron-key! _ephemeron_ _obj_)</tt>
 
 Set the key of <tt>_ephemeron_</tt> to <tt>_obj_</tt> unless <tt>_ephemeron_</tt> is broken
 in which case do nothing.
 
-procedure: <tt>(_set-ephemeron-datum!_ _ephemeron_ _obj_)</tt>
+procedure: <tt>(set-ephemeron-datum! _ephemeron_ _obj_)</tt>
 
 Set the datum of <tt>_ephemeron_</tt> to <tt>_obj_</tt> unless <tt>_ephemeron_</tt> is broken
 in which case do nothing.
