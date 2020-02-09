@@ -146,8 +146,21 @@ static FObject MakeCharSet(ulong_t nr, FCharRange * r, const char * who)
 }
 ```
 
-Now define some primitives which will allow Scheme code to manipulate char-sets. But first add an
-argument type checking function for char-sets.
+Define a type predicate for char-sets as a primitive. And then update `LookupTypeTags` in
+[foment.cpp](https://github.com/leftmike/foment/blob/master/src/foment.cpp) to return the type
+tag for char-sets.
+
+```
+Define("char-set?", CharSetPPrimitive)(long_t argc, FObject argv[])
+{
+    OneArgCheck("char-set?", argc);
+
+    return(CharSetP(argv[0]) ? TrueObject : FalseObject);
+}
+```
+
+Now define some more primitives which will allow Scheme code to manipulate char-sets. But first
+add an argument type checking function for char-sets.
 
 ```
 inline void CharSetArgCheck(const char * who, FObject obj)
