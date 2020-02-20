@@ -43,7 +43,7 @@ Wait until <tt>_subproc_</tt> terminates.
 
 procedure: <tt>(subprocess-status _subproc_)</tt>
 
-If <tt>_subproc_</tt> has terminted, return its exit code. Otherwise, return `'running`.
+If <tt>_subproc_</tt> has terminated, return its exit code. Otherwise, return `'running`.
 
 procedure: <tt>(subprocess-kill _subproc_ _force?_)</tt>
 
@@ -66,8 +66,8 @@ procedure: <tt>(system _command_)</tt>
 
 Use the system shell to execute <tt>_command_</tt>, blocking until the
 <tt>_command_</tt> has terminated.
-Return `#t` if the <tt>_command_</tt> was success, exiting with a status code of zero. Otherwise,
-return `#f`.
+Return `#t` if the <tt>_command_</tt> was success (exited with a status code of
+zero). Otherwise, return `#f`.
 
 Standard output for the <tt>_command_</tt> will be `(current-output-port)`, standard input will
 be `(current-input-port)`, and standard error will be `(current-error-port)`.
@@ -115,10 +115,14 @@ An argument of `'interrupt` will send <tt>_command_</tt> an interrupt signal on 
 on Windows it does nothing.
 An argument of `'kill` will terminated <tt>_command_</tt>.
 
+All ports returned by `process` must be explicitly closed.
+
 procedure: <tt>(process* _command_ _arg_ _..._)</tt>
 
 Execute <tt>_command_</tt> with arguments, <tt>_arg_ _..._</tt>. Otherwise, `process*` is the
 same as `process`.
+
+All ports returned by `process*` must be explicitly closed.
 
 procedure: <tt>(process/ports _stdout_ _stdin_ _stderr_  _command_)</tt>
 
@@ -133,7 +137,11 @@ If <tt>_stderr_</tt> is `'stdout`, then <tt>_command_</tt> uses standard output 
 In both of these cases, the corresponding value in the result list will be `#f` rather than an
 input port.
 
+All ports returned by `process/ports` must be explicitly closed.
+
 procedure: <tt>(process*/ports _out_ _in_ _err_ _command_ _arg_ _..._)</tt>
 
 Execute <tt>_command_</tt> with arguments, <tt>_arg_ _..._</tt>. Otherwise, `process*/ports` is
 the same as `process/ports`.
+
+All ports returned by `process*/ports` must be explicitly closed.
