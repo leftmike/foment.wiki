@@ -6,28 +6,28 @@ See [Sockets](Sockets).
 
 <tt>(import (foment base))</tt> to use these procedures.
 
-procedure: <tt>(make-buffered-port _binary_port_)</tt>
+procedure: <tt>(make-buffered-port _binary-port_)</tt>
 
-Make a buffered binary port from <tt>_binary_port_</tt>; if <tt>_binary_port_</tt> is already
+Make a buffered binary port from <tt>_binary-port_</tt>; if <tt>_binary-port_</tt> is already
 buffered, then it is returned. If the <tt>_binary-port_</tt> is an input port, then the new
 buffered binary port will be an input port.  Likewise, if the <tt>_binary-port_</tt> is an
 output port or an input and output port then the new textual port will be the same.
 
-procedure: <tt>(make-ascii-port _binary-port)</tt>
+procedure: <tt>(make-ascii-port _binary-port_)</tt>
 
 Make a textual port which reads and/or writes characters in the ASCII encoding to the
 <tt>_binary-port_</tt>. If the <tt>_binary-port_</tt> is an input port, then the new textual
 port will be an input port. Likewise, if the <tt>_binary-port_</tt> is an output port or an
 input and output port then the new textual port will be the same.
 
-procedure: <tt>(make-latin1-port _binary-port)</tt>
+procedure: <tt>(make-latin1-port _binary-port_)</tt>
 
 Make a textual port which reads and/or writes characters in the Latin-1 encoding to the
 <tt>_binary-port_</tt>. If the <tt>_binary-port_</tt> is an input port, then the new textual
 port will be an input port. Likewise, if the <tt>_binary-port_</tt> is an output port or an
 input and output port then the new textual port will be the same.
 
-procedure: <tt>(make-utf8-port _binary-port)</tt>
+procedure: <tt>(make-utf8-port _binary-port_)</tt>
 
 Make a textual port which reads and/or writes characters in the UTF-8 encoding to the
 <tt>_binary-port_</tt>. If the <tt>_binary-port_</tt> is an input port, then the new textual
