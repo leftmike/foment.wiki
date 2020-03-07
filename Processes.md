@@ -1,7 +1,5 @@
 ## Processes
 
-Note: this code is under active development on the `processes` branch.
-
 This API is a strict subset of the
 [Processes API](https://docs.racket-lang.org/reference/subprocess.html) that is part of
 [Racket](https://racket-lang.org/). Specifically, process groups are not supported, there is

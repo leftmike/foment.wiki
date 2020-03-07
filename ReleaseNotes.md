@@ -71,3 +71,5 @@ Unreleased
  * SRFI 125: Hash Tables is fully supported.
  * SRFI 133: Vector Library (R7RS-compatible) is fully supported.
  * SRFI 14: Character-set Library is fully supported.
+ * [Proccess](Processes) is a subset of the [Racket](https://racket-lang.org/)
+[Processes API](https://docs.racket-lang.org/reference/subprocess.html).
