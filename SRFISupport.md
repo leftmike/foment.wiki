@@ -12,10 +12,10 @@ supported. `(import (srfi 60))` to use it.
 supported. `(import (srfi 106))` to use it.
 
 [SRFI 111: Boxes](http://srfi.schemers.org/srfi-111/srfi-111.html) is fully supported.
-`(import (scheme box))` or `(import (srfi 111))` to use it.
+`(import (scheme box))` or `(import (srfi 111))` or `(import (foment base))` to use it.
 
 [SRFI 112: Environment Inquiry](http://srfi.schemers.org/srfi-112/srfi-112.html) is fully
-supported. `(import (srfi 112))` to use it.
+supported. `(import (srfi 112))` or `(import (foment base))` to use it.
 
 [SRFI 124: Ephemerons](http://srfi.schemers.org/srfi-124/srfi-124.html) is fully supported
 with extensions. `(import (scheme ephemeron))` or `(import (srfi 124))` or
@@ -29,3 +29,6 @@ with extensions. `(import (scheme ephemeron))` or `(import (srfi 124))` or
 
 [SRFI 133: Vector Library (R7RS-compatible)](https://srfi.schemers.org/srfi-133/srfi-133.html) is
 fully supported. `(import (scheme vector))` or `(import (srfi 133))` to use it.
+
+[SRFI 192: Port Positioning](https://srfi.schemers.org/srfi-192/srfi-192.html) is fully supported.
+`(import (srfi 192))` or `(import (foment base))` to use it.
