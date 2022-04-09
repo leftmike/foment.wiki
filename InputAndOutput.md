@@ -13,34 +13,6 @@ buffered, then it is returned. If the <tt>_binary-port_</tt> is an input port, t
 buffered binary port will be an input port.  Likewise, if the <tt>_binary-port_</tt> is an
 output port or an input and output port then the new textual port will be the same.
 
-procedure: <tt>(make-ascii-port _binary-port_)</tt>
-
-Make a textual port which reads and/or writes characters in the ASCII encoding to the
-<tt>_binary-port_</tt>. If the <tt>_binary-port_</tt> is an input port, then the new textual
-port will be an input port. Likewise, if the <tt>_binary-port_</tt> is an output port or an
-input and output port then the new textual port will be the same.
-
-procedure: <tt>(make-latin1-port _binary-port_)</tt>
-
-Make a textual port which reads and/or writes characters in the Latin-1 encoding to the
-<tt>_binary-port_</tt>. If the <tt>_binary-port_</tt> is an input port, then the new textual
-port will be an input port. Likewise, if the <tt>_binary-port_</tt> is an output port or an
-input and output port then the new textual port will be the same.
-
-procedure: <tt>(make-utf8-port _binary-port_)</tt>
-
-Make a textual port which reads and/or writes characters in the UTF-8 encoding to the
-<tt>_binary-port_</tt>. If the <tt>_binary-port_</tt> is an input port, then the new textual
-port will be an input port. Likewise, if the <tt>_binary-port_</tt> is an output port or an
-input and output port then the new textual port will be the same.
-
-procedure: <tt>(make-utf16-port _binary-port_)</tt>
-
-Make a textual port which reads and/or writes characters in the UTF-16 encoding to the
-<tt>_binary-port_</tt>. If the <tt>_binary-port_</tt> is an input port, then the new textual
-port will be an input port. Likewise, if the <tt>_binary-port_</tt> is an output port or an
-input and output port then the new textual port will be the same.
-
 procedure: <tt>(make-encoded-port _binary_port_)</tt>
 
 Automatically detect the encoding of <tt>_binary_port_</tt> and make a textual port which reads
