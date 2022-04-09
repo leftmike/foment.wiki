@@ -1,26 +1,15 @@
 ## Garbage Collection
 
-Three different collectors are supported.
+Two different collectors are supported.
 
 * No collection
 * Mark and sweep (default)
-* Generational
 
 Without collection, each thread has it's own memory region (babies) from which it allocates
-objects. Neither guardians nor trackers are supported.
+objects. Guardians are not supported.
 
 Using the mark and sweep collector, all objects are allocated from a single memory region
-(adults) shared by all threads. The mark and sweep collector does not move objects in memory;
-it supports guardians, but not trackers.
-
-The generational collector is a hybrid collector: it has two young generations collected by a
-copying collector and a mature generation using the mark and sweep collector. Each thread has
-it's own memory region (babies) from which it allocates objects. These get copied to the kids
-memory region during collection. Finally the mature generation is the adults memory
-region. Both guardians and trackers are support. Partial collections are not yet supported.
-
-Current the default collector is mark and sweep because the generational collector has a bug
-with collecting multiple threads.
+(adults) shared by all threads. The mark and sweep collector does support guardians.
 
 ## Ephemerons
 
@@ -72,57 +61,11 @@ An object may be protected by more than on guardians and more than once by the s
 guardian. When an object becomes inaccessible it will be moved into saved groups the same
 number of times that it was protected. Finally, guardians may be protected by guardians.
 
-## Trackers
-
-`(import (foment base))` to use these procedures.
-
-procedure: `(make-tracker)`<br>
-procedure: <tt>(_tracker_)</tt><br>
-procedure: <tt>(_tracker_ _obj_)</tt><br>
-procedure: <tt>(_tracker_ _obj_ _ret_)</tt>
-
-A new tracker will be returned. A tracker is a procedure which encapsulates a group of objects
-to be tracked for when the garbage collector moves them during a copying collection and a group
-of objects which have been moved. Initially, both groups of objects are empty.
-
-To add an object to the group of objects being tracked, call the tracker with the object as the
-only argument. Or call the tracker with the object to be tracked and an object to be returned
-when the tracked object moves.
-
-    (define t (make-tracker))
-    (define obj (cons 'a 'b))
-    (define ret (cons (cons 'w 'x) (cons 'y 'z)))
-    (t obj)
-    (t (car ret) ret)
-
-When a tracked object has moved in memory, it is put into the moved group of any trackers
-tracking it. To get the objects from the moved group, the tracker is called without any
-arguments.  The objects from the moved group are returned one at a time until the moved group
-is empty in which case `#f` is returned.
-
-    (t) => #f
-    (collect)
-    (t) => (a . b)
-    (t) => ((w . x) y . z)
-    (t) => #f
-    (collect)
-    (t) => #f
-
-To continue tracking an object once it has been placed in the moved group, it will need to
-registered with the tracker again.
-
-Tracking the movement of objects is important for `eq-hash` which uses an object's address as
-it's hash. When the object is moved during a copying collection, it is the same object, but it
-has a different hash because it is now at a different address. Uses of `eq-hash` will need to
-used a tracker to follow address changes of objects.
-
 ## Garbage Collection
 
 procedure: `(collect)`<br>
-procedure: <tt>(collect _full_)</tt>
 
-If <tt>_full_</tt> is not specified or `#f` then a partial collection is performed. Otherwise,
-a full collection is performed.
+Perform a full collection.
 
 ## Memory Usage
 
