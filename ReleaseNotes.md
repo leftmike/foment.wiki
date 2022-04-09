@@ -73,3 +73,5 @@ Unreleased
  * SRFI 14: Character-set Library is fully supported.
  * [Proccess](Processes) is a subset of the [Racket](https://racket-lang.org/)
 [Processes API](https://docs.racket-lang.org/reference/subprocess.html).
+ * SRFI 192: Port Positioning is fully supported.
+ * SRFI 181: Custom ports (including transcoded ports) is fully supported.
