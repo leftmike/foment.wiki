@@ -33,12 +33,7 @@ has the name of the type and a function to write objects of that type. The order
 tags and entries must match. Add new tags before `FreeTag`.
 
 Allocate new objects using `MakeObject` which takes a tag, total size of the object in bytes,
-the number of slots, and who is doing the allocation. Care must be taken when allocating a
-potentially large object with slots: the generational collector will allocate large objects as
-adults (mature objects). A write barrier is necessary to track pointers from objects in older
-generations to objects in newer generations. See `MakeVector` in
-[vectors.cpp](https://github.com/leftmike/foment/blob/master/src/vectors.cpp) for example
-code of how to handle it.
+the number of slots, and who is doing the allocation.
 
 ### Primitives
 
