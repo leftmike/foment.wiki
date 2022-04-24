@@ -30,6 +30,9 @@ with extensions. `(import (scheme ephemeron))` or `(import (srfi 124))` or
 [SRFI 133: Vector Library (R7RS-compatible)](https://srfi.schemers.org/srfi-133/srfi-133.html) is
 fully supported. `(import (scheme vector))` or `(import (srfi 133))` to use it.
 
+[SRFI 176: Version flag](https://srfi.schemers.org/srfi-176/srfi-176.html) is
+fully supported. `(import (scheme vector))` or `(import (srfi 176))` to use it.
+
 [SRFI 181: Custom ports (including transcoded ports)](https://srfi.schemers.org/srfi-181/srfi-181.html) is fully supported. `(import (srfi 181)` or `(import (foment base))` to use it.
 
 [SRFI 192: Port Positioning](https://srfi.schemers.org/srfi-192/srfi-192.html) is fully supported.
