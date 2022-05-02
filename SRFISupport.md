@@ -40,3 +40,6 @@ fully supported. `(import (srfi 176))` to use it.
 
 [SRFI 192: Port Positioning](https://srfi.schemers.org/srfi-192/srfi-192.html) is fully supported.
 `(import (srfi 192))` or `(import (foment base))` to use it.
+
+[SRFI 193: Command line](https://srfi.schemers.org/srfi-193/srfi-193.html) is fully supported.
+`(import (srfi 193))` to use it.
