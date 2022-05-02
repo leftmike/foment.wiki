@@ -4,7 +4,7 @@ If you are using Windows, you will need at least Windows Vista for it to work. T
 Unicode characters, change the font of the console window from a raster font to a TrueType
 font.
 
-Foment can be used to run a scheme program or to interactively read and evaluate scheme
+Foment can be used to run a Scheme program or to interactively read and evaluate Scheme
 expressions.
 
 ### Running a Program
@@ -19,6 +19,15 @@ command line arguments as a list of strings. The <tt>full-command-line</tt> proc
 return all of the command line arguments as a list of string.
 
 Use <tt>foment _--help_</tt> to list all available options.
+
+### SRFI 22: Running Scheme Scripts on Unix
+
+To run a Scheme program as a script, put `#! /usr/local/bin/foment` as the first line of the
+script. And change the path to wherever that Foment is installed.
+
+If the progam contains a `main` procedure, then it will get called with a list of the
+command line arguments to the script. The first element of the list is the name of the script.
+The `main` procedure should return an integer which becomes the exit status of the script.
 
 ### Running an Interactive Session
 
