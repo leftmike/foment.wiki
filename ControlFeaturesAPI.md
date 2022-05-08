@@ -54,21 +54,18 @@ keys those marks contain, then <tt>_expr_</tt> is called in the tail position.
     (with-continuation-mark 'key 1
         (with-continuation-mark 'key 2
             (with-continuation-mark 'key 3
-                (current-continuation-marks))))
-    => ((key . 3))
+                (continuation-mark-set->list (current-continuation-marks) 'key))))
+    => 3
 
     (define (count n m)
         (if (= n m)
-            (current-continuation-marks)
+            (continuation-mark-set->list (current-continuation-marks) 'key)
             (let ((r (with-continuation-mark 'key n (count (+ n 1) m))))
                 r)))
-    (count 0 4) => (((key . 3)) ((key . 2)) ((key . 1)) ((key . 0)))
+    (count 0 4) => (3 2 1 0)
 
-procedure: `(current-continuation-marks)`
-
-Return all marks for the current continuation as a list of lists of marks.  Each mark consists
-of a pair: <tt>(_key_ . _value_)</tt>. The lists of marks are ordered from front to back (inner
-to outer).
+See [SRFI 157: Continuation marks](https://srfi.schemers.org/srfi-157/srfi-157.html) for the
+procedures related to continuation marks.
 
 ## Notify and Control-C
 

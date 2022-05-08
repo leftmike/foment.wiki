@@ -5,8 +5,14 @@ supported. `(import (scheme list))` or `(import (srfi 1))` to use it.
 [SRFI 14: Character-set Library](https://srfi.schemers.org/srfi-14/srfi-14.html) is fully
 supported. `(import (scheme charset))` or `(import (srfi 14))` to use it.
 
+[SRFI 22: Running Scheme Scripts on Unix](https://srfi.schemers.org/srfi-22/srfi-22.html) is
+fully supported.
+
 [SRFI 27: Sources of Random Bits](https://srfi.schemers.org/srfi-27/srfi-27.html) is fully
 supported. `(import (srfi 27))` or `(import (foment base))` to use it.
+
+[SRFI 39: Parameter objects](https://srfi.schemers.org/srfi-39/srfi-39.html) is fully
+supported. `(import (srfi 39))` or `(import (foment base))` to use it.
 
 [SRFI 60: Integers as Bits](http://srfi.schemers.org/srfi-60/srfi-60.html) is fully
 supported. `(import (srfi 60))` to use it.
@@ -32,6 +38,9 @@ with extensions. `(import (scheme ephemeron))` or `(import (srfi 124))` or
 
 [SRFI 133: Vector Library (R7RS-compatible)](https://srfi.schemers.org/srfi-133/srfi-133.html) is
 fully supported. `(import (scheme vector))` or `(import (srfi 133))` to use it.
+
+[SRFI 157: Continuation marks](https://srfi.schemers.org/srfi-157/srfi-157.html) is mostly
+supported. `(import (srfi 157)` or `(import (foment base))` to use it.
 
 [SRFI 176: Version flag](https://srfi.schemers.org/srfi-176/srfi-176.html) is
 fully supported. `(import (srfi 176))` to use it.
