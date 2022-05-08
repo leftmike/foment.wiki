@@ -39,8 +39,8 @@ with extensions. `(import (scheme ephemeron))` or `(import (srfi 124))` or
 [SRFI 133: Vector Library (R7RS-compatible)](https://srfi.schemers.org/srfi-133/srfi-133.html) is
 fully supported. `(import (scheme vector))` or `(import (srfi 133))` to use it.
 
-[SRFI 157: Continuation marks](https://srfi.schemers.org/srfi-157/srfi-157.html) is mostly
-supported. `(import (srfi 157)` or `(import (foment base))` to use it.
+[SRFI 157: Continuation marks](https://srfi.schemers.org/srfi-157/srfi-157.html) is supported.
+`(import (srfi 157)` or `(import (foment base))` to use it.
 
 [SRFI 176: Version flag](https://srfi.schemers.org/srfi-176/srfi-176.html) is
 fully supported. `(import (srfi 176))` to use it.
