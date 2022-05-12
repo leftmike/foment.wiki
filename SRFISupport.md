@@ -52,3 +52,6 @@ fully supported. `(import (srfi 176))` to use it.
 
 [SRFI 193: Command line](https://srfi.schemers.org/srfi-193/srfi-193.html) is fully supported.
 `(import (srfi 193))` to use it.
+
+[SRFI 229: Tagged Procedures](https://srfi.schemers.org/srfi-229/srfi-229.html) is fully
+supported. `(import (srfi 229))` or `(import (foment base))` to use it.

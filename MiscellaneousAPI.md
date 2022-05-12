@@ -3,12 +3,12 @@ These procedures are in addition to the procedures specified by R7RS.
 
 ## Procedure Properties
 
-procedure: <tt>(procedure-property _proc_ _key_)</tt>
+procedure: <tt>(procedure-property _proc_ _key_)</tt><br>
 procedure: <tt>(procedure-property _proc_ _key_ _default_)</tt>
 
 Return the value associated with <tt>_key_</tt> in the properties of <tt>_proc_</tt>. If there
-is no value associated <tt>_key_</tt> then <tt>_default_</tt>, if supplied, or `#f` is returned.
-<tt>_proc_</tt> must be a procedure.
+is no value associated <tt>_key_</tt> then either <tt>_default_</tt>, if supplied, or `#f` is
+returned. <tt>_proc_</tt> must be a procedure.
 
 procedure: <tt>(set-procedure-property! _proc_ _key_ _value_)</tt>
 
