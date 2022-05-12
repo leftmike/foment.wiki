@@ -1,6 +1,20 @@
 These procedures are in addition to the procedures specified by R7RS.
 `(import (foment base))` to use these procedures.
 
+## Procedure Properties
+
+procedure: <tt>(procedure-property _proc_ _key_)</tt>
+procedure: <tt>(procedure-property _proc_ _key_ _default_)</tt>
+
+Return the value associated with <tt>_key_</tt> in the properties of <tt>_proc_</tt>. If there
+is no value associated <tt>_key_</tt> then <tt>_default_</tt>, if supplied, or `#f` is returned.
+<tt>_proc_</tt> must be a procedure.
+
+procedure: <tt>(set-procedure-property! _proc_ _key_ _value_)</tt>
+
+Set the value of associated with <tt>_key_</tt> in the properties of <tt>_proc_</tt> to be
+<tt>_value_</tt>. <tt>_proc_</tt> must be a procedure.
+
 ## Assignments
 
 syntax: <tt>(set!-values (_var_ _..._) _expr_)</tt>
