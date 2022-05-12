@@ -80,10 +80,6 @@ Return the library path. The command line options, `-A` and `-I`, and the enviro
 
 ## Miscellaneous
 
-procedure: <tt>(random _k_)</tt>
-
-Return a random number between 0 and <tt>_k_ - 1</tt>.
-
 procedure: <tt>(full-command-line)</tt>
 
 Return the full command line as a list of strings. <tt>command-line</tt> returns after all
