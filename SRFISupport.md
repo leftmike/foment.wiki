@@ -5,6 +5,9 @@ supported. `(import (scheme list))` or `(import (srfi 1))` to use it.
 [SRFI 14: Character-set Library](https://srfi.schemers.org/srfi-14/srfi-14.html) is fully
 supported. `(import (scheme charset))` or `(import (srfi 14))` to use it.
 
+[SRFI 18: Multithreading support](https://srfi.schemers.org/srfi-18/srfi-18.html) is supported.
+`(import (srfi 18))` to use it.
+
 [SRFI 22: Running Scheme Scripts on Unix](https://srfi.schemers.org/srfi-22/srfi-22.html) is
 fully supported.
 

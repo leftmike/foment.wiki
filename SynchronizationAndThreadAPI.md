@@ -75,12 +75,18 @@ procedure: `(make-condition)`
 
 Returns a new condition.
 
-procedure: <tt>(condition-wait _condition_ _exclusive_)</tt>
+procedure: <tt>(condition-wait _condition_ _exclusive_)</tt><br>
+procedure: <tt>(condition-wait _condition_ _exclusive_ _timeout_)</tt>
 
 Leave <tt>_exclusive_</tt> and wait on <tt>_condition_</tt>. This is done atomically. When
 `condition-wait` returns the <tt>_exclusive_</tt> will have been entered. Conditions are
 subject to wakeups not associated with an explicit wake. You must recheck a predicate when
 `condition-wait` returns.
+
+If <tt>_timeout_</tt> is specified, then return when either the wait completes or the timeout
+has elapsed. If the wait completes, return `#t` otherwise return `#f`. The <tt>_timeout_</tt>
+is a relative number of seconds or an absolute time; see
+[SRFI 18](https://srfi.schemers.org/srfi-18/srfi-18.html).
 
 procedure: <tt>(condition-wake _condition_)</tt>
 
@@ -153,3 +159,14 @@ items into the mailbox and one or more consumer threads get items out of the mai
     (display "
     ")
 
+## SRFI 18: Multithreading support
+
+`(import (srfi 18))` to use
+[SRFI 18](https://srfi.schemers.org/srfi-18/srfi-18.html). It is supported with the following
+exceptions.
+
+* The primordial thread is not special. Allowing it to return will terminate the process,
+but using `exit-thread` to end it will not.
+
+* Mutex state is not tracked and `mutex-lock!` with a <tt>_timeout_</tt> (or <tt>_thread_</tt>)
+arguments are not supported.
