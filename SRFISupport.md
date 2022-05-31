@@ -42,6 +42,9 @@ with extensions. `(import (scheme ephemeron))` or `(import (srfi 124))` or
 [SRFI 133: Vector Library (R7RS-compatible)](https://srfi.schemers.org/srfi-133/srfi-133.html) is
 fully supported. `(import (scheme vector))` or `(import (srfi 133))` to use it.
 
+[SRFI 151: Bitwise Operations](https://srfi.schemers.org/srfi-151/srfi-151.html) is fully
+supported. `(import (srfi 151)` to use it.
+
 [SRFI 157: Continuation marks](https://srfi.schemers.org/srfi-157/srfi-157.html) is supported.
 `(import (srfi 157)` or `(import (foment base))` to use it.
 
