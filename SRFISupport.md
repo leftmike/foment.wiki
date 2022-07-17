@@ -43,15 +43,18 @@ with extensions. `(import (scheme ephemeron))` or `(import (srfi 124))` or
 fully supported. `(import (scheme vector))` or `(import (srfi 133))` to use it.
 
 [SRFI 151: Bitwise Operations](https://srfi.schemers.org/srfi-151/srfi-151.html) is fully
-supported. `(import (srfi 151)` to use it.
+supported. `(import (srfi 151))` to use it.
 
 [SRFI 157: Continuation marks](https://srfi.schemers.org/srfi-157/srfi-157.html) is supported.
-`(import (srfi 157)` or `(import (foment base))` to use it.
+`(import (srfi 157))` or `(import (foment base))` to use it.
+
+[SRFI 166: Monadic Formatting](https://srfi.schemers.org/srfi-166/srfi-166.html) is supported.
+`(import (srfi 166))` to use it.
 
 [SRFI 176: Version flag](https://srfi.schemers.org/srfi-176/srfi-176.html) is
 fully supported. `(import (srfi 176))` to use it.
 
-[SRFI 181: Custom ports (including transcoded ports)](https://srfi.schemers.org/srfi-181/srfi-181.html) is fully supported. `(import (srfi 181)` or `(import (foment base))` to use it.
+[SRFI 181: Custom ports (including transcoded ports)](https://srfi.schemers.org/srfi-181/srfi-181.html) is fully supported. `(import (srfi 181))` or `(import (foment base))` to use it.
 
 [SRFI 192: Port Positioning](https://srfi.schemers.org/srfi-192/srfi-192.html) is fully supported.
 `(import (srfi 192))` or `(import (foment base))` to use it.
